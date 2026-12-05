@@ -9,7 +9,7 @@ Or the deploy fails because nobody set the variable in staging.
 `envaudit` reads your code, works out which environment variables it actually uses, and checks them against your `.env.example`:
 
 ```
-$ npx envaudit
+$ npx @pavol-baker/envaudit
 
 envaudit · 5 source files scanned
 
@@ -29,10 +29,10 @@ envaudit · 5 source files scanned
       JWT_SECRET, LEGACY_SESSION_KEY, STRIPE_SECRET_KEY
 
 ✖ 6 errors, 2 warnings
-  → run npx envaudit sync to add the missing keys to your example file
+  → run npx @pavol-baker/envaudit sync to add the missing keys to your example file
 ```
 
-Then `npx envaudit sync` fixes the example file for you.
+Then `npx @pavol-baker/envaudit sync` fixes the example file for you.
 
 - **Zero dependencies.** One `npx` and it runs. Nothing to install, nothing to configure.
 - **Polyglot.** JS/TS, Python, Go, Rust, Ruby, PHP, Java/Kotlin, C#, Elixir, Swift, Dart, Prisma, Docker Compose, Spring.
@@ -43,9 +43,19 @@ Then `npx envaudit sync` fixes the example file for you.
 ## Quick start
 
 ```bash
-npx envaudit            # audit the current directory
-npx envaudit sync       # add undocumented vars to .env.example
-npx envaudit list       # inventory: every env var the code reads, and where
+npx @pavol-baker/envaudit         # audit the current directory
+npx @pavol-baker/envaudit sync    # add undocumented vars to .env.example
+npx @pavol-baker/envaudit list    # inventory: every env var the code reads, and where
+```
+
+Or install it in your project, then use the short `envaudit` command in npm scripts:
+
+```bash
+npm install --save-dev @pavol-baker/envaudit
+```
+
+```json
+{ "scripts": { "env:check": "envaudit", "env:sync": "envaudit sync" } }
 ```
 
 Requires Node.js 18 or newer, but the project you audit can be written in any of the languages below.
@@ -122,7 +132,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npx envaudit
+      - run: npx @pavol-baker/envaudit
 ```
 
 On GitHub Actions, envaudit detects the environment and adds **inline annotations to the PR diff** on the exact line that uses an undocumented variable.
@@ -138,8 +148,8 @@ You can also use the bundled action:
 ### Any other CI
 
 ```bash
-npx envaudit --format json > envaudit.json   # machine-readable
-npx envaudit --strict                        # also fail on stale variables
+npx @pavol-baker/envaudit --format json > envaudit.json   # machine-readable
+npx @pavol-baker/envaudit --strict                        # also fail on stale variables
 ```
 
 ### pre-commit
@@ -153,7 +163,7 @@ repos:
       - id: envaudit
 ```
 
-Or with husky / lefthook, just run `npx envaudit`.
+Or with husky / lefthook, just run `npx @pavol-baker/envaudit`.
 
 ## Commands and options
 
@@ -209,7 +219,7 @@ const y = process.env.ANOTHER_ONE;
 ## Programmatic API
 
 ```js
-import { audit, planSync, formatPretty } from 'envaudit';
+import { audit, planSync, formatPretty } from '@pavol-baker/envaudit';
 
 const result = audit('./my-project', { strict: true });
 console.log(result.ok, result.counts);

@@ -105,8 +105,8 @@ export function formatPretty(result, { color = false, verbose = false } = {}) {
     if (warnings) parts.push(c.yellow(plural(warnings, 'warning')));
     out.push(`${result.ok ? c.yellow('!') : c.red('✖')} ${parts.join(', ')}`);
     const hints = [];
-    if (k.undocumented) hints.push(`run ${c.cyan('npx envaudit sync')} to add the missing keys to your example file`);
-    if (k.unused) hints.push(`remove stale keys with ${c.cyan('npx envaudit sync --prune')}, or list library-only vars under "ignoreUnused" in envaudit.config.json`);
+    if (k.undocumented) hints.push(`run ${c.cyan('npx @pavol-baker/envaudit sync')} to add the missing keys to your example file`);
+    if (k.unused) hints.push(`remove stale keys with ${c.cyan('npx @pavol-baker/envaudit sync --prune')}, or list library-only vars under "ignoreUnused" in envaudit.config.json`);
     for (const h of hints) out.push(c.gray(`  → ${h}`));
   }
   return out.join('\n') + '\n';
@@ -146,7 +146,7 @@ export function formatGithub(result) {
     const target = s.exampleFiles[0] ?? posixJoin(s.dir, '.env.example');
     for (const u of s.undocumented) {
       for (const r of u.refs.slice(0, 10)) {
-        ann('error', r, 'Undocumented env var', `${u.name} is used here but missing from ${target}. Run \`npx envaudit sync\` to add it.`);
+        ann('error', r, 'Undocumented env var', `${u.name} is used here but missing from ${target}. Run \`npx @pavol-baker/envaudit sync\` to add it.`);
       }
     }
     for (const u of s.unused) {
