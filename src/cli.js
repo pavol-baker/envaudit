@@ -34,7 +34,7 @@ Exit codes
   2  usage or runtime error
 
 Config: envaudit.config.json, .envauditrc.json, or "envaudit" in package.json
-Docs:   https://github.com/your-username/envaudit
+Docs:   https://github.com/pavol-baker/envaudit
 `;
 
 export function parseArgs(argv) {

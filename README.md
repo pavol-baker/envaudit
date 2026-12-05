@@ -130,7 +130,7 @@ On GitHub Actions, envaudit detects the environment and adds **inline annotation
 You can also use the bundled action:
 
 ```yaml
-      - uses: your-username/envaudit@v0
+      - uses: pavol-baker/envaudit@v0
         with:
           args: --strict
 ```
@@ -147,7 +147,7 @@ npx envaudit --strict                        # also fail on stale variables
 ```yaml
 # .pre-commit-config.yaml
 repos:
-  - repo: https://github.com/your-username/envaudit
+  - repo: https://github.com/pavol-baker/envaudit
     rev: v0.1.0
     hooks:
       - id: envaudit

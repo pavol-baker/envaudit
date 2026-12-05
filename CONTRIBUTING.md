@@ -5,7 +5,7 @@ Thanks for helping! envaudit stays small and dependency-free on purpose, so plea
 ## Setup
 
 ```bash
-git clone https://github.com/your-username/envaudit
+git clone https://github.com/pavol-baker/envaudit
 cd envaudit
 npm test             # Node 22+ for the test runner (the CLI itself supports Node 18+)
 node bin/envaudit.js ../some-project

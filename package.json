@@ -2,6 +2,14 @@
   "name": "envaudit",
   "version": "0.1.0",
   "description": "Catch env var drift before it breaks prod. Finds environment variables your code uses but .env.example forgets, and the other way round. Zero dependencies, 12+ languages, monorepo-aware, CI-ready.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pavol-baker/envaudit.git"
+  },
+  "homepage": "https://github.com/pavol-baker/envaudit#readme",
+  "bugs": {
+    "url": "https://github.com/pavol-baker/envaudit/issues"
+  },
   "type": "module",
   "bin": {
     "envaudit": "bin/envaudit.js"
