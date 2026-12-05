@@ -1,0 +1,7 @@
+- id: envaudit
+  name: envaudit
+  description: Check that every env var used in code is documented in .env.example
+  entry: envaudit
+  language: node
+  pass_filenames: false
+  always_run: true

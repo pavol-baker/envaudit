@@ -1,0 +1,22 @@
+name: envaudit
+description: Fail the build when code uses environment variables that .env.example doesn't document
+author: envaudit contributors
+branding:
+  icon: shield
+  color: green
+inputs:
+  args:
+    description: Extra CLI arguments, e.g. "--strict" or "--ignore-var AWS_*"
+    required: false
+    default: ''
+  working-directory:
+    description: Directory to audit
+    required: false
+    default: '.'
+runs:
+  using: composite
+  steps:
+    - name: Run envaudit
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: node "${{ github.action_path }}/bin/envaudit.js" --format github ${{ inputs.args }}

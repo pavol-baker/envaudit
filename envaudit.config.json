@@ -1,0 +1,4 @@
+{
+  // test fixtures intentionally reference undocumented variables
+  "ignore": ["test/**"]
+}

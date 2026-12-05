@@ -1,0 +1,40 @@
+{
+  "name": "envaudit",
+  "version": "0.1.0",
+  "description": "Catch env var drift before it breaks prod. Finds environment variables your code uses but .env.example forgets, and the other way round. Zero dependencies, 12+ languages, monorepo-aware, CI-ready.",
+  "type": "module",
+  "bin": {
+    "envaudit": "bin/envaudit.js"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "selfcheck": "node bin/envaudit.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "env",
+    "dotenv",
+    ".env",
+    ".env.example",
+    "environment-variables",
+    "lint",
+    "cli",
+    "ci",
+    "devtools",
+    "config",
+    "monorepo"
+  ],
+  "license": "MIT"
+}
